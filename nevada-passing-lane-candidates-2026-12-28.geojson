@@ -1,0 +1,1355 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_way_id": 1563858785,
+    "ref": "US 95",
+    "name": "Veterans Memorial Highway",
+    "length_m": 2427,
+    "class": "high-confidence",
+    "lanes": "3",
+    "lanes_forward": "1",
+    "lanes_backward": "2",
+    "maxspeed": "70 mph",
+    "verdict_2026_12_28": "high-confidence",
+    "verdict_reason": "Asymmetric rural highway segment; not individually desk-checked this round",
+    "osm_url": "https://www.openstreetmap.org/way/1563858785"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -117.2613918,
+      38.0061988
+     ],
+     [
+      -117.2619347,
+      38.0057196
+     ],
+     [
+      -117.2620236,
+      38.0056351
+     ],
+     [
+      -117.2627616,
+      38.0049914
+     ],
+     [
+      -117.2634632,
+      38.004358
+     ],
+     [
+      -117.2640459,
+      38.0038531
+     ],
+     [
+      -117.2646332,
+      38.0033279
+     ],
+     [
+      -117.2652828,
+      38.0027481
+     ],
+     [
+      -117.2661347,
+      38.0020051
+     ],
+     [
+      -117.2665402,
+      38.0016504
+     ],
+     [
+      -117.2670163,
+      38.001214
+     ],
+     [
+      -117.2674803,
+      38.0007658
+     ],
+     [
+      -117.2679608,
+      38.0002758
+     ],
+     [
+      -117.2684375,
+      37.9997551
+     ],
+     [
+      -117.2687846,
+      37.9993605
+     ],
+     [
+      -117.2692371,
+      37.9988249
+     ],
+     [
+      -117.2697937,
+      37.9981168
+     ],
+     [
+      -117.2702417,
+      37.9975028
+     ],
+     [
+      -117.2703137,
+      37.9974048
+     ],
+     [
+      -117.2703937,
+      37.9972758
+     ],
+     [
+      -117.2707187,
+      37.9967818
+     ],
+     [
+      -117.27099,
+      37.9963246
+     ],
+     [
+      -117.2711324,
+      37.9960725
+     ],
+     [
+      -117.2713539,
+      37.9956493
+     ],
+     [
+      -117.2715797,
+      37.9952042
+     ],
+     [
+      -117.2717683,
+      37.9948213
+     ],
+     [
+      -117.271886,
+      37.9945492
+     ],
+     [
+      -117.272401,
+      37.993303
+     ],
+     [
+      -117.272766,
+      37.992262
+     ],
+     [
+      -117.272985,
+      37.991532
+     ],
+     [
+      -117.273091,
+      37.991116
+     ],
+     [
+      -117.273227,
+      37.99051
+     ],
+     [
+      -117.273332,
+      37.989895
+     ],
+     [
+      -117.273388,
+      37.989498
+     ],
+     [
+      -117.273426,
+      37.989153
+     ],
+     [
+      -117.273489,
+      37.988439
+     ],
+     [
+      -117.273536,
+      37.987726
+     ],
+     [
+      -117.273552,
+      37.987284
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_way_id": 117987350,
+    "ref": "US 395",
+    "name": "",
+    "length_m": 2420,
+    "class": "high-confidence",
+    "lanes": "3",
+    "lanes_forward": "1",
+    "lanes_backward": "2",
+    "maxspeed": "55 mph",
+    "verdict_2026_12_28": "high-confidence",
+    "verdict_reason": "Asymmetric rural highway segment; not individually desk-checked this round",
+    "osm_url": "https://www.openstreetmap.org/way/117987350"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -119.6727633,
+      38.8629034
+     ],
+     [
+      -119.6776113,
+      38.8667358
+     ],
+     [
+      -119.6777928,
+      38.8668793
+     ],
+     [
+      -119.6794848,
+      38.8682788
+     ],
+     [
+      -119.6806455,
+      38.8693646
+     ],
+     [
+      -119.6815476,
+      38.8703537
+     ],
+     [
+      -119.6823177,
+      38.8712777
+     ],
+     [
+      -119.6830238,
+      38.8722104
+     ],
+     [
+      -119.68329,
+      38.872612
+     ],
+     [
+      -119.6839165,
+      38.873595
+     ],
+     [
+      -119.6846428,
+      38.8749521
+     ],
+     [
+      -119.6857872,
+      38.8772938
+     ],
+     [
+      -119.6863759,
+      38.8783996
+     ],
+     [
+      -119.6868616,
+      38.8790691
+     ],
+     [
+      -119.6873047,
+      38.8795935
+     ],
+     [
+      -119.6876942,
+      38.8800079
+     ],
+     [
+      -119.6883545,
+      38.8806435
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_way_id": 28824758,
+    "ref": "US 50 ALT;US 95 ALT",
+    "name": "Veterans Memorial Highway",
+    "length_m": 2249,
+    "class": "possible",
+    "lanes": "3",
+    "lanes_forward": null,
+    "lanes_backward": null,
+    "maxspeed": "45 mph",
+    "verdict_2026_12_28": "possible - likely passing lane",
+    "verdict_reason": "2-lane rural highway both ends (65 mph one side), only 3 minor intersections in 2.25 km; 45 mph town-edge speed keeps it below high-confidence",
+    "osm_url": "https://www.openstreetmap.org/way/28824758"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -119.2246233,
+      39.437543
+     ],
+     [
+      -119.2245649,
+      39.4374064
+     ],
+     [
+      -119.2242446,
+      39.4366522
+     ],
+     [
+      -119.2238557,
+      39.4358522
+     ],
+     [
+      -119.2234518,
+      39.4349055
+     ],
+     [
+      -119.2229609,
+      39.4335204
+     ],
+     [
+      -119.2228706,
+      39.4331631
+     ],
+     [
+      -119.2228239,
+      39.4327975
+     ],
+     [
+      -119.222752,
+      39.4321737
+     ],
+     [
+      -119.2228322,
+      39.4313534
+     ],
+     [
+      -119.22297,
+      39.4303259
+     ],
+     [
+      -119.2231492,
+      39.4291723
+     ],
+     [
+      -119.2236996,
+      39.4254095
+     ],
+     [
+      -119.223765,
+      39.4246673
+     ],
+     [
+      -119.2242398,
+      39.4213543
+     ],
+     [
+      -119.2244077,
+      39.4202607
+     ],
+     [
+      -119.2244721,
+      39.4198056
+     ],
+     [
+      -119.2245904,
+      39.4189474
+     ],
+     [
+      -119.2247451,
+      39.4176129
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_way_id": 228468377,
+    "ref": "US 95",
+    "name": "Veterans Memorial Highway",
+    "length_m": 2206,
+    "class": "high-confidence",
+    "lanes": "3",
+    "lanes_forward": "1",
+    "lanes_backward": "2",
+    "maxspeed": "70 mph",
+    "verdict_2026_12_28": "high-confidence",
+    "verdict_reason": "Asymmetric rural highway segment; not individually desk-checked this round",
+    "osm_url": "https://www.openstreetmap.org/way/228468377"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -117.6975677,
+      41.1162147
+     ],
+     [
+      -117.6985844,
+      41.1129369
+     ],
+     [
+      -117.6996185,
+      41.1095778
+     ],
+     [
+      -117.7018493,
+      41.1024132
+     ],
+     [
+      -117.7019926,
+      41.1019212
+     ],
+     [
+      -117.7023641,
+      41.1007158
+     ],
+     [
+      -117.7029019,
+      41.0989763
+     ],
+     [
+      -117.7034769,
+      41.0971265
+     ],
+     [
+      -117.7035483,
+      41.0968946
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_way_id": 775338989,
+    "ref": "US 95",
+    "name": "Veterans Memorial Highway",
+    "length_m": 2155,
+    "class": "high-confidence",
+    "lanes": "3",
+    "lanes_forward": "2",
+    "lanes_backward": "1",
+    "maxspeed": "70 mph",
+    "verdict_2026_12_28": "high-confidence",
+    "verdict_reason": "Asymmetric rural highway segment; not individually desk-checked this round",
+    "osm_url": "https://www.openstreetmap.org/way/775338989"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -117.6863912,
+      41.2407569
+     ],
+     [
+      -117.6861407,
+      41.2385686
+     ],
+     [
+      -117.6860163,
+      41.2372333
+     ],
+     [
+      -117.6858636,
+      41.2358941
+     ],
+     [
+      -117.685605,
+      41.2336842
+     ],
+     [
+      -117.6852958,
+      41.2310119
+     ],
+     [
+      -117.6851518,
+      41.2300817
+     ],
+     [
+      -117.6847412,
+      41.2265425
+     ],
+     [
+      -117.6841475,
+      41.2214544
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_way_id": 774874963,
+    "ref": "US 95",
+    "name": "Veterans Memorial Highway",
+    "length_m": 1665,
+    "class": "high-confidence",
+    "lanes": "3",
+    "lanes_forward": "1",
+    "lanes_backward": "2",
+    "maxspeed": "70 mph",
+    "verdict_2026_12_28": "high-confidence",
+    "verdict_reason": "Asymmetric rural highway segment; not individually desk-checked this round",
+    "osm_url": "https://www.openstreetmap.org/way/774874963"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -117.7146255,
+      41.0610085
+     ],
+     [
+      -117.7153044,
+      41.0588188
+     ],
+     [
+      -117.71664,
+      41.0545083
+     ],
+     [
+      -117.7173787,
+      41.0521202
+     ],
+     [
+      -117.7179415,
+      41.0503006
+     ],
+     [
+      -117.7189966,
+      41.0468832
+     ],
+     [
+      -117.7191362,
+      41.0464262
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_way_id": 1137762281,
+    "ref": "US 95",
+    "name": "Veterans Memorial Highway",
+    "length_m": 1383,
+    "class": "high-confidence",
+    "lanes": "3",
+    "lanes_forward": "1",
+    "lanes_backward": "2",
+    "maxspeed": "70 mph",
+    "verdict_2026_12_28": "high-confidence",
+    "verdict_reason": "Asymmetric rural highway segment; not individually desk-checked this round",
+    "osm_url": "https://www.openstreetmap.org/way/1137762281"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -117.7014095,
+      41.3080426
+     ],
+     [
+      -117.6972809,
+      41.3056729
+     ],
+     [
+      -117.6970011,
+      41.3054965
+     ],
+     [
+      -117.6967294,
+      41.3053132
+     ],
+     [
+      -117.6964815,
+      41.3051345
+     ],
+     [
+      -117.6962412,
+      41.3049501
+     ],
+     [
+      -117.6960089,
+      41.30476
+     ],
+     [
+      -117.6958291,
+      41.3046055
+     ],
+     [
+      -117.6956538,
+      41.3044481
+     ],
+     [
+      -117.6954831,
+      41.3042878
+     ],
+     [
+      -117.6952985,
+      41.304104
+     ],
+     [
+      -117.6951214,
+      41.3039159
+     ],
+     [
+      -117.694952,
+      41.303724
+     ],
+     [
+      -117.6948037,
+      41.3035441
+     ],
+     [
+      -117.6946627,
+      41.3033609
+     ],
+     [
+      -117.6945289,
+      41.3031747
+     ],
+     [
+      -117.6943386,
+      41.3028941
+     ],
+     [
+      -117.6942467,
+      41.3027525
+     ],
+     [
+      -117.6941589,
+      41.3026095
+     ],
+     [
+      -117.6940393,
+      41.3024006
+     ],
+     [
+      -117.6939283,
+      41.3021891
+     ],
+     [
+      -117.6938261,
+      41.3019751
+     ],
+     [
+      -117.6937323,
+      41.301761
+     ],
+     [
+      -117.6936461,
+      41.301545
+     ],
+     [
+      -117.6935676,
+      41.3013274
+     ],
+     [
+      -117.6935014,
+      41.3011237
+     ],
+     [
+      -117.6934418,
+      41.3009188
+     ],
+     [
+      -117.6933888,
+      41.300713
+     ],
+     [
+      -117.6933441,
+      41.3005029
+     ],
+     [
+      -117.6933087,
+      41.3002918
+     ],
+     [
+      -117.6932826,
+      41.3000799
+     ],
+     [
+      -117.6932171,
+      41.2995798
+     ],
+     [
+      -117.6930367,
+      41.2980737
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_way_id": 1530470629,
+    "ref": "SR 169",
+    "name": "North Moapa Valley Boulevard",
+    "length_m": 1150,
+    "class": "possible",
+    "lanes": "3",
+    "lanes_forward": null,
+    "lanes_backward": null,
+    "maxspeed": "55 mph",
+    "verdict_2026_12_28": "possible - likely passing lane",
+    "verdict_reason": "Rural SR 169 at 55 mph, 2 lanes -> 3 lanes -> 4 lanes, only tracks/paths intersect; shape fits a passing/climbing lane",
+    "osm_url": "https://www.openstreetmap.org/way/1530470629"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -114.5031258,
+      36.6419623
+     ],
+     [
+      -114.5048997,
+      36.6428263
+     ],
+     [
+      -114.5056318,
+      36.6432322
+     ],
+     [
+      -114.5067748,
+      36.6440178
+     ],
+     [
+      -114.5079545,
+      36.6448715
+     ],
+     [
+      -114.5085947,
+      36.6453402
+     ],
+     [
+      -114.5094372,
+      36.6459293
+     ],
+     [
+      -114.5099079,
+      36.6462576
+     ],
+     [
+      -114.5099472,
+      36.6462886
+     ],
+     [
+      -114.5103471,
+      36.6466043
+     ],
+     [
+      -114.5105517,
+      36.6468224
+     ],
+     [
+      -114.5107286,
+      36.6470462
+     ],
+     [
+      -114.5108819,
+      36.6473072
+     ],
+     [
+      -114.5109727,
+      36.6475681
+     ],
+     [
+      -114.511372,
+      36.649186
+     ],
+     [
+      -114.5113883,
+      36.6492344
+     ],
+     [
+      -114.5114199,
+      36.6493284
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_way_id": 208792221,
+    "ref": "I 80 BUS;SR 221",
+    "name": "Chestnut Street",
+    "length_m": 1001,
+    "class": "possible",
+    "lanes": "3",
+    "lanes_forward": null,
+    "lanes_backward": null,
+    "maxspeed": "",
+    "verdict_2026_12_28": "possible - likely center turn lane, reject",
+    "verdict_reason": "Chestnut Street, Winnemucca: 16 intersecting streets/service roads in 1.0 km of town street; classic untagged center turn lane",
+    "osm_url": "https://www.openstreetmap.org/way/208792221"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -116.1168945,
+      40.7167924
+     ],
+     [
+      -116.1167657,
+      40.71681
+     ],
+     [
+      -116.1154437,
+      40.716991
+     ],
+     [
+      -116.1147946,
+      40.7170884
+     ],
+     [
+      -116.1140491,
+      40.7172003
+     ],
+     [
+      -116.1126026,
+      40.7173905
+     ],
+     [
+      -116.110936,
+      40.7176104
+     ],
+     [
+      -116.1098256,
+      40.717753
+     ],
+     [
+      -116.1091437,
+      40.7178525
+     ],
+     [
+      -116.1083448,
+      40.7179628
+     ],
+     [
+      -116.1080558,
+      40.7180029
+     ],
+     [
+      -116.1077598,
+      40.7180402
+     ],
+     [
+      -116.1077195,
+      40.7180453
+     ],
+     [
+      -116.1071399,
+      40.7181186
+     ],
+     [
+      -116.1069239,
+      40.718146
+     ],
+     [
+      -116.1067193,
+      40.7181747
+     ],
+     [
+      -116.1052078,
+      40.7183907
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_way_id": 117987382,
+    "ref": "US 395",
+    "name": "",
+    "length_m": 817,
+    "class": "high-confidence",
+    "lanes": "3",
+    "lanes_forward": "1",
+    "lanes_backward": "2",
+    "maxspeed": "55 mph",
+    "verdict_2026_12_28": "high-confidence",
+    "verdict_reason": "Asymmetric rural highway segment; not individually desk-checked this round",
+    "osm_url": "https://www.openstreetmap.org/way/117987382"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -119.6349092,
+      38.8392262
+     ],
+     [
+      -119.63543,
+      38.8401613
+     ],
+     [
+      -119.6357409,
+      38.8406703
+     ],
+     [
+      -119.6360137,
+      38.8410804
+     ],
+     [
+      -119.636714,
+      38.841915
+     ],
+     [
+      -119.6369559,
+      38.8421235
+     ],
+     [
+      -119.6373525,
+      38.8424653
+     ],
+     [
+      -119.6398149,
+      38.8442804
+     ],
+     [
+      -119.6405898,
+      38.8449802
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_way_id": 191520687,
+    "ref": "",
+    "name": "Elkhorn Road",
+    "length_m": 803,
+    "class": "high-confidence",
+    "lanes": "4",
+    "lanes_forward": "3",
+    "lanes_backward": "1",
+    "maxspeed": "",
+    "verdict_2026_12_28": "high-confidence shape - reject as urban",
+    "verdict_reason": "Elkhorn Road, Las Vegas: adjacent segments posted 35 mph, dense residential grid, 10 intersections; suburban arterial, not a rural passing lane",
+    "osm_url": "https://www.openstreetmap.org/way/191520687"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -115.3058838,
+      36.2919658
+     ],
+     [
+      -115.3060393,
+      36.2919658
+     ],
+     [
+      -115.3060907,
+      36.2919658
+     ],
+     [
+      -115.3065287,
+      36.2919658
+     ],
+     [
+      -115.307374,
+      36.2919914
+     ],
+     [
+      -115.3081289,
+      36.2920139
+     ],
+     [
+      -115.3087327,
+      36.2920217
+     ],
+     [
+      -115.3103821,
+      36.2920438
+     ],
+     [
+      -115.3107579,
+      36.2920458
+     ],
+     [
+      -115.3113927,
+      36.2920559
+     ],
+     [
+      -115.3118831,
+      36.292063
+     ],
+     [
+      -115.3120919,
+      36.2920739
+     ],
+     [
+      -115.3126189,
+      36.292109
+     ],
+     [
+      -115.3146643,
+      36.2921487
+     ],
+     [
+      -115.314837,
+      36.2921521
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_way_id": 106747162,
+    "ref": "",
+    "name": "West Silver Street",
+    "length_m": 711,
+    "class": "possible",
+    "lanes": "3",
+    "lanes_forward": null,
+    "lanes_backward": null,
+    "maxspeed": "",
+    "verdict_2026_12_28": "possible - likely center turn lane, reject",
+    "verdict_reason": "West Silver Street, Elko: 3 lanes continue both ends through town with multiple street intersections; classic center turn lane",
+    "osm_url": "https://www.openstreetmap.org/way/106747162"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -115.7709025,
+      40.8254544
+     ],
+     [
+      -115.7706314,
+      40.8255621
+     ],
+     [
+      -115.7702548,
+      40.8257425
+     ],
+     [
+      -115.770114,
+      40.8258099
+     ],
+     [
+      -115.7700234,
+      40.8258511
+     ],
+     [
+      -115.7692864,
+      40.8261867
+     ],
+     [
+      -115.7690732,
+      40.8262836
+     ],
+     [
+      -115.7679476,
+      40.8267962
+     ],
+     [
+      -115.7663963,
+      40.8275103
+     ],
+     [
+      -115.7648832,
+      40.8282192
+     ],
+     [
+      -115.7644922,
+      40.8283972
+     ],
+     [
+      -115.764327,
+      40.8284903
+     ],
+     [
+      -115.7638454,
+      40.8289225
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_way_id": 117987359,
+    "ref": "US 395",
+    "name": "",
+    "length_m": 628,
+    "class": "high-confidence",
+    "lanes": "3",
+    "lanes_forward": "2",
+    "lanes_backward": "1",
+    "maxspeed": "55 mph",
+    "verdict_2026_12_28": "high-confidence",
+    "verdict_reason": "Asymmetric rural highway segment; not individually desk-checked this round",
+    "osm_url": "https://www.openstreetmap.org/way/117987359"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -119.5762534,
+      38.7613557
+     ],
+     [
+      -119.5764405,
+      38.7617794
+     ],
+     [
+      -119.57675,
+      38.7624332
+     ],
+     [
+      -119.5769839,
+      38.7629186
+     ],
+     [
+      -119.577171,
+      38.7633507
+     ],
+     [
+      -119.5777504,
+      38.7645797
+     ],
+     [
+      -119.5787436,
+      38.7666589
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_way_id": 775360317,
+    "ref": "US 95",
+    "name": "Veterans Memorial Highway",
+    "length_m": 593,
+    "class": "high-confidence",
+    "lanes": "3",
+    "lanes_forward": "2",
+    "lanes_backward": "1",
+    "maxspeed": "70 mph",
+    "verdict_2026_12_28": "high-confidence",
+    "verdict_reason": "Asymmetric rural highway segment; not individually desk-checked this round",
+    "osm_url": "https://www.openstreetmap.org/way/775360317"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -117.7791324,
+      41.3924617
+     ],
+     [
+      -117.7780337,
+      41.3913483
+     ],
+     [
+      -117.7749049,
+      41.3881708
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_way_id": 775338990,
+    "ref": "US 95",
+    "name": "Veterans Memorial Highway",
+    "length_m": 520,
+    "class": "high-confidence",
+    "lanes": "3",
+    "lanes_forward": "2",
+    "lanes_backward": "1",
+    "maxspeed": "70 mph",
+    "verdict_2026_12_28": "high-confidence",
+    "verdict_reason": "Asymmetric rural highway segment; not individually desk-checked this round",
+    "osm_url": "https://www.openstreetmap.org/way/775338990"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -117.6841475,
+      41.2214544
+     ],
+     [
+      -117.6840961,
+      41.2210055
+     ],
+     [
+      -117.6836077,
+      41.2167922
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_way_id": 774874961,
+    "ref": "US 95",
+    "name": "Veterans Memorial Highway",
+    "length_m": 468,
+    "class": "high-confidence",
+    "lanes": "3",
+    "lanes_forward": "1",
+    "lanes_backward": "2",
+    "maxspeed": "70 mph",
+    "verdict_2026_12_28": "high-confidence",
+    "verdict_reason": "Asymmetric rural highway segment; not individually desk-checked this round",
+    "osm_url": "https://www.openstreetmap.org/way/774874961"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -117.7133594,
+      41.0651068
+     ],
+     [
+      -117.7140818,
+      41.0627621
+     ],
+     [
+      -117.7146255,
+      41.0610085
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_way_id": 774874947,
+    "ref": "US 95",
+    "name": "Veterans Memorial Highway",
+    "length_m": 400,
+    "class": "high-confidence",
+    "lanes": "3",
+    "lanes_forward": "1",
+    "lanes_backward": "2",
+    "maxspeed": "70 mph",
+    "verdict_2026_12_28": "high-confidence",
+    "verdict_reason": "Asymmetric rural highway segment; not individually desk-checked this round",
+    "osm_url": "https://www.openstreetmap.org/way/774874947"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -117.6964905,
+      41.1197174
+     ],
+     [
+      -117.6975055,
+      41.1164151
+     ],
+     [
+      -117.6975677,
+      41.1162147
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_way_id": 775360319,
+    "ref": "US 95",
+    "name": "Veterans Memorial Highway",
+    "length_m": 393,
+    "class": "high-confidence",
+    "lanes": "3",
+    "lanes_forward": "1",
+    "lanes_backward": "2",
+    "maxspeed": "70 mph",
+    "verdict_2026_12_28": "high-confidence",
+    "verdict_reason": "Asymmetric rural highway segment; not individually desk-checked this round",
+    "osm_url": "https://www.openstreetmap.org/way/775360319"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -117.7190887,
+      41.3347589
+     ],
+     [
+      -117.7177881,
+      41.3339937
+     ],
+     [
+      -117.7161577,
+      41.3330397
+     ],
+     [
+      -117.7153804,
+      41.3325829
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_way_id": 14364304,
+    "ref": "SR 225",
+    "name": "Mountain City Highway",
+    "length_m": 315,
+    "class": "possible",
+    "lanes": "3",
+    "lanes_forward": null,
+    "lanes_backward": null,
+    "maxspeed": "",
+    "verdict_2026_12_28": "possible - uncertain, town edge",
+    "verdict_reason": "SR 225 at Elko edge, only 315 m, residential streets alongside; too short/urban to call without imagery",
+    "osm_url": "https://www.openstreetmap.org/way/14364304"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -115.8074212,
+      40.8396804
+     ],
+     [
+      -115.8076613,
+      40.839721
+     ],
+     [
+      -115.8077633,
+      40.839738
+     ],
+     [
+      -115.8080253,
+      40.839782
+     ],
+     [
+      -115.8092873,
+      40.84005
+     ],
+     [
+      -115.8097193,
+      40.84015
+     ],
+     [
+      -115.8109896,
+      40.8405204
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nevada Passing-Lane Map — Research Project</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color:#1a1a1a; }
+  header { padding:12px 16px; background:#14342b; color:#fff; }
+  header h1 { margin:0; font-size:20px; }
+  header p { margin:4px 0 0; font-size:13px; opacity:.85; max-width:900px; }
+  #controls { display:flex; flex-wrap:wrap; gap:12px; align-items:center; padding:10px 16px; background:#eef3f1; border-bottom:1px solid #cfd8d3; font-size:14px; }
+  #controls button { padding:7px 14px; border:0; border-radius:6px; background:#1b6e4b; color:#fff; cursor:pointer; font-size:14px; }
+  #controls button:disabled { background:#8aa79a; cursor:wait; }
+  #controls button.secondary { background:#fff; color:#14342b; border:1px solid #1b6e4b; }
+  #status { font-size:13px; color:#333; }
+  #progressWrap { display:none; width:220px; height:10px; background:#d5ded9; border-radius:5px; overflow:hidden; }
+  #progressBar { height:100%; width:0; background:#1b6e4b; transition:width .3s; }
+  #error { display:none; margin:10px 16px; padding:10px 12px; background:#fdecea; border:1px solid #e5a49e; border-radius:6px; font-size:14px; }
+  #map { height:62vh; min-height:420px; }
+  .legend { background:#fff; padding:8px 10px; border-radius:6px; box-shadow:0 1px 5px rgba(0,0,0,.3); font-size:13px; line-height:1.7; }
+  .swatch { display:inline-block; width:22px; height:5px; vertical-align:middle; margin-right:6px; border-radius:2px; }
+  main { padding:14px 16px 30px; max-width:1100px; }
+  #stats { display:flex; flex-wrap:wrap; gap:18px; font-size:15px; margin:6px 0 12px; }
+  #stats b { font-size:20px; display:block; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th, td { border-bottom:1px solid #e2e2e2; padding:6px 8px; text-align:left; }
+  th { background:#f4f6f5; }
+  tr[data-id] { cursor:pointer; } tr[data-id]:hover { background:#eef6f2; }
+  .note { font-size:13px; color:#444; background:#fff8e6; border:1px solid #ecd9a0; border-radius:6px; padding:10px 12px; }
+  code { background:#eef; padding:1px 4px; border-radius:3px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Nevada Passing-Lane Map</h1>
+  <p>Rural passing-lane candidates on Nevada trunk/primary/secondary highways, from OpenStreetMap lane tagging via the Overpass API. Turn lanes, center turn lanes, one-way urban arterials, low-speed streets, and short (&lt;300&nbsp;m) segments are filtered out. Research project with Prof. Hao Xu, University of Nevada, Reno.</p>
+</header>
+
+<div id="controls">
+  <button id="loadBtn">Load Nevada data</button>
+  <label><input type="checkbox" id="showPossible" checked> Show “possible” (lanes=3, no direction tags)</label>
+  <label>Min length <input type="range" id="minLen" min="300" max="2000" step="50" value="300"> <span id="minLenVal">300 m</span></label>
+  <button id="dlGeo" class="secondary" disabled>Download GeoJSON</button>
+  <button id="dlCsv" class="secondary" disabled>Download CSV</button>
+  <div id="progressWrap"><div id="progressBar"></div></div>
+  <span id="status">Not loaded yet. Statewide load runs 12 chunked Overpass queries, one at a time — it can take a few minutes when the public server is busy.</span>
+</div>
+<div id="error"></div>
+<div id="map"></div>
+
+<main>
+  <div id="stats">
+    <div><b id="statHigh">–</b>high-confidence segments</div>
+    <div><b id="statPossible">–</b>possible segments</div>
+    <div><b id="statKm">–</b>total km shown</div>
+    <div><b id="statRefs">–</b>routes represented</div>
+  </div>
+  <p class="note"><strong>Read this before trusting the map:</strong> OpenStreetMap lane tagging is incomplete. A passing lane only appears here if a mapper tagged <code>lanes=3</code> (or 4) on that exact segment. A blank stretch of highway does <em>not</em> prove there is no passing lane — it may just be untagged. Spot-check segments in Street View / aerial imagery before using them in crash analysis, and treat “possible” segments as unverified.</p>
+  <h2>Segments</h2>
+  <table>
+    <thead><tr><th>Route</th><th>Name</th><th>Confidence</th><th>Lanes (fwd/bwd)</th><th>Length</th><th>Speed</th><th>OSM way</th></tr></thead>
+    <tbody id="rows"><tr><td colspan="7">Load data to populate.</td></tr></tbody>
+  </table>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+"use strict";
+// ---- Query -----------------------------------------------------------------
+// Same filters as query.overpassql, but with a bounding box instead of the
+// Nevada area so the state can be fetched in polite chunks. Keep in sync.
+function buildQuery(bbox) { // bbox = "south,west,north,east"
+  return `[out:json][timeout:120];
+(
+  way(${bbox})["highway"~"^(trunk|primary|secondary)$"]["lanes"="3"]["lanes:forward"="2"]["lanes:backward"="1"];
+  way(${bbox})["highway"~"^(trunk|primary|secondary)$"]["lanes"="3"]["lanes:forward"="1"]["lanes:backward"="2"];
+  way(${bbox})["highway"~"^(trunk|primary|secondary)$"]["lanes"="3"][!"lanes:forward"][!"lanes:backward"];
+  way(${bbox})["highway"~"^(trunk|primary|secondary)$"]["lanes"="4"]["lanes:forward"="3"]["lanes:backward"="1"];
+  way(${bbox})["highway"~"^(trunk|primary|secondary)$"]["lanes"="4"]["lanes:forward"="1"]["lanes:backward"="3"];
+)->.cand;
+// Subtract the false positives from the candidate set.
+(
+  way.cand;
+  - (
+      way.cand["oneway"~"^(yes|-1)$"];
+      way.cand["lanes:both_ways"];
+      way.cand["turn:lanes"~"(^|[|;])(slight_left|slight_right|left|right|reverse)([|;]|$)"];
+      way.cand["turn:lanes:forward"~"(^|[|;])(slight_left|slight_right|left|right|reverse)([|;]|$)"];
+      way.cand["turn:lanes:backward"~"(^|[|;])(slight_left|slight_right|left|right|reverse)([|;]|$)"];
+      way.cand["maxspeed"~"^(15|20|25|30|35|40) mph$"];
+    );
+)->.clean;
+way.clean(if: length() >= 300);
+out geom;`;
+}
+const OVERPASS_URL = "https://overpass-api.de/api/interpreter";
+// 12 chunks covering Nevada (4 lat bands x 3 lon bands).
+const CHUNKS = [];
+for (const [s, n] of [[35.0, 36.75], [36.75, 38.5], [38.5, 40.25], [40.25, 42.05]])
+  for (const [w, e] of [[-120.05, -118.0], [-118.0, -116.0], [-116.0, -114.0]])
+    CHUNKS.push(`${s},${w},${n},${e}`);
+// Simplified Nevada outline, only to drop bbox spillover into CA/AZ/UT/OR.
+const NV_POLY = [[42.0,-120.0],[42.0,-114.05],[35.2,-114.05],[35.0,-114.63],[39.0,-120.0]];
+
+function inNevada(lat, lon) {
+  let inside = false;
+  for (let i = 0, j = NV_POLY.length - 1; i < NV_POLY.length; j = i++) {
+    const [yi, xi] = NV_POLY[i], [yj, xj] = NV_POLY[j];
+    if ((yi > lat) !== (yj > lat) && lon < (xj - xi) * (lat - yi) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+function haversine(a, b) {
+  const R = 6371000, rad = d => d * Math.PI / 180;
+  const dp = rad(b.lat - a.lat), dl = rad(b.lon - a.lon);
+  const x = Math.sin(dp/2)**2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dl/2)**2;
+  return 2 * R * Math.asin(Math.sqrt(x));
+}
+function wayLength(geom) {
+  let L = 0;
+  for (let i = 1; i < geom.length; i++) L += haversine(geom[i-1], geom[i]);
+  return L;
+}
+function classify(tags) {
+  // Asymmetric lane counts (2+1, 1+2, 3+1, 1+3) = high confidence.
+  // lanes=3 with no direction tags could still be an untagged center turn lane.
+  return (tags["lanes:forward"] && tags["lanes:backward"]) ? "high" : "possible";
+}
+
+// ---- Map -------------------------------------------------------------------
+const map = L.map("map").setView([39.3, -116.6], 7);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  maxZoom: 19,
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL)'
+}).addTo(map);
+const highLayer = L.layerGroup().addTo(map);
+const possibleLayer = L.layerGroup().addTo(map);
+L.control.layers(null, { "High-confidence": highLayer, "Possible": possibleLayer }).addTo(map);
+const legend = L.control({ position: "bottomright" });
+legend.onAdd = () => {
+  const d = L.DomUtil.create("div", "legend");
+  d.innerHTML = '<span class="swatch" style="background:#c0392b"></span>High-confidence passing lane<br>' +
+                '<span class="swatch" style="background:#e67e22"></span>Possible (verify before use)';
+  return d;
+};
+legend.addTo(map);
+
+// ---- State / rendering -----------------------------------------------------
+let segments = []; // {id, tags, geom, length, confidence, line}
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function visible() {
+  const min = Number($("minLen").value), showP = $("showPossible").checked;
+  return segments.filter(s => s.length >= min && (showP || s.confidence === "high"));
+}
+function render() {
+  highLayer.clearLayers(); possibleLayer.clearLayers();
+  const vis = visible();
+  for (const s of vis) {
+    const t = s.tags;
+    s.line = L.polyline(s.geom.map(p => [p.lat, p.lon]), {
+      color: s.confidence === "high" ? "#c0392b" : "#e67e22", weight: 5, opacity: 0.9
+    }).bindPopup(
+      `<b>${esc(t.ref || "")} ${esc(t.name || "(unnamed)")}</b><br>` +
+      `Confidence: ${s.confidence}<br>Lanes: ${esc(t.lanes)} ` +
+      `(fwd ${esc(t["lanes:forward"] || "?")} / bwd ${esc(t["lanes:backward"] || "?")})<br>` +
+      `Length: ${Math.round(s.length)} m<br>Speed: ${esc(t.maxspeed || "untagged")}<br>` +
+      `Highway: ${esc(t.highway)}<br>` +
+      `<a href="https://www.openstreetmap.org/way/${s.id}" target="_blank" rel="noopener">OSM way ${s.id}</a>`
+    );
+    (s.confidence === "high" ? highLayer : possibleLayer).addLayer(s.line);
+  }
+  $("statHigh").textContent = vis.filter(s => s.confidence === "high").length;
+  $("statPossible").textContent = vis.filter(s => s.confidence === "possible").length;
+  $("statKm").textContent = (vis.reduce((a, s) => a + s.length, 0) / 1000).toFixed(1);
+  $("statRefs").textContent = new Set(vis.map(s => s.tags.ref).filter(Boolean)).size;
+  $("rows").innerHTML = vis.slice().sort((a, b) => b.length - a.length).map(s => {
+    const t = s.tags;
+    return `<tr data-id="${s.id}"><td>${esc(t.ref || "—")}</td><td>${esc(t.name || "—")}</td>` +
+      `<td>${s.confidence}</td><td>${esc(t.lanes)} (${esc(t["lanes:forward"] || "?")}/${esc(t["lanes:backward"] || "?")})</td>` +
+      `<td>${Math.round(s.length)} m</td><td>${esc(t.maxspeed || "—")}</td>` +
+      `<td><a href="https://www.openstreetmap.org/way/${s.id}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${s.id}</a></td></tr>`;
+  }).join("") || '<tr><td colspan="7">No segments match the current filters.</td></tr>';
+  document.querySelectorAll("tr[data-id]").forEach(tr => tr.addEventListener("click", () => {
+    const s = segments.find(x => x.id === Number(tr.dataset.id));
+    if (s && s.line) { map.fitBounds(s.line.getBounds().pad(0.4)); s.line.openPopup(); }
+  }));
+  $("dlGeo").disabled = $("dlCsv").disabled = vis.length === 0;
+}
+
+// ---- Fetching (sequential chunks, backoff on busy server) ------------------
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function fetchChunk(bbox, attempt = 0) {
+  const res = await fetch(OVERPASS_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: "data=" + encodeURIComponent(buildQuery(bbox))
+  });
+  if ((res.status === 429 || res.status === 502 || res.status === 504) && attempt < 4) {
+    const wait = 15000 * 2 ** attempt;
+    $("status").textContent = `Overpass server busy (HTTP ${res.status}); retrying chunk in ${wait / 1000}s…`;
+    await sleep(wait);
+    return fetchChunk(bbox, attempt + 1);
+  }
+  if (!res.ok) throw new Error(`Overpass returned HTTP ${res.status}. The public server is often at capacity — wait a minute and try again.`);
+  const data = await res.json();
+  if (data.remark) throw new Error("Overpass remark: " + data.remark);
+  return data.elements || [];
+}
+async function loadAll() {
+  $("loadBtn").disabled = true;
+  $("error").style.display = "none";
+  $("progressWrap").style.display = "block";
+  const byId = new Map();
+  try {
+    for (let i = 0; i < CHUNKS.length; i++) {
+      $("status").textContent = `Loading chunk ${i + 1} of ${CHUNKS.length}… (${byId.size} segments so far)`;
+      $("progressBar").style.width = `${(i / CHUNKS.length) * 100}%`;
+      const els = await fetchChunk(CHUNKS[i]);
+      for (const e of els) {
+        if (e.type !== "way" || !e.geometry || e.geometry.length < 2 || byId.has(e.id)) continue;
+        const mid = e.geometry[Math.floor(e.geometry.length / 2)];
+        if (!inNevada(mid.lat, mid.lon)) continue; // drop CA/AZ/UT/OR spillover
+        byId.set(e.id, { id: e.id, tags: e.tags || {}, geom: e.geometry,
+                         length: wayLength(e.geometry), confidence: classify(e.tags || {}) });
+      }
+      if (i < CHUNKS.length - 1) await sleep(1500); // be polite to the public server
+    }
+    segments = [...byId.values()];
+    $("progressBar").style.width = "100%";
+    $("status").textContent = `Loaded ${segments.length} segments at ${new Date().toLocaleTimeString()}. ` +
+      "Data © OpenStreetMap contributors (ODbL). Re-loading re-queries Overpass; please don't hammer it.";
+    render();
+    if (segments.length) {
+      const b = L.latLngBounds(segments.flatMap(s => s.geom.map(p => [p.lat, p.lon])));
+      map.fitBounds(b.pad(0.05));
+    }
+  } catch (err) {
+    $("error").textContent = "Load failed: " + err.message;
+    $("error").style.display = "block";
+    $("status").textContent = "Load failed — see message above. Partial results (if any) are not shown.";
+  } finally {
+    $("loadBtn").disabled = false;
+    setTimeout(() => { $("progressWrap").style.display = "none"; }, 800);
+  }
+}
+
+// ---- Downloads --------------------------------------------------------------
+function download(name, text, type) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name; a.click();
+  URL.revokeObjectURL(a.href);
+}
+$("dlGeo").addEventListener("click", () => download("nevada-passing-lanes.geojson", JSON.stringify({
+  type: "FeatureCollection",
+  features: visible().map(s => ({
+    type: "Feature",
+    properties: { osm_way_id: s.id, confidence: s.confidence, length_m: Math.round(s.length), ...s.tags },
+    geometry: { type: "LineString", coordinates: s.geom.map(p => [p.lon, p.lat]) }
+  }))
+}, null, 2), "application/geo+json"));
+$("dlCsv").addEventListener("click", () => {
+  const rows = [["osm_way_id","ref","name","confidence","lanes","lanes_forward","lanes_backward","length_m","maxspeed","highway","mid_lat","mid_lon"]];
+  for (const s of visible()) {
+    const t = s.tags, mid = s.geom[Math.floor(s.geom.length / 2)];
+    rows.push([s.id, t.ref || "", t.name || "", s.confidence, t.lanes || "", t["lanes:forward"] || "",
+               t["lanes:backward"] || "", Math.round(s.length), t.maxspeed || "", t.highway || "", mid.lat, mid.lon]);
+  }
+  download("nevada-passing-lanes.csv",
+    rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n"), "text/csv");
+});
+
+// ---- Controls ---------------------------------------------------------------
+$("loadBtn").addEventListener("click", loadAll);
+$("showPossible").addEventListener("change", render);
+$("minLen").addEventListener("input", () => { $("minLenVal").textContent = `${$("minLen").value} m`; render(); });
+</script>
+</body>
+</html>
